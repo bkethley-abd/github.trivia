@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animal Farm Trivia Pursuit</title>
+<meta name="claude:search" content="A two-team classroom review game in the style of Trivial Pursuit covering Animal Farm, rhetoric, characterization, literary devices, inferences, political cartoons and vocabulary. Teams answer two plot questions, then pick a colored category to win a wedge for their spinning 3D game piece; first team to fill all seven wedges wins. Bright neon colors on a deep purple night sky with a barn and windmill silhouette, flipping question cards and pressable 3D buttons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#170c3d;--ink:#fff;--card-ink:#1b1145;
+  --t1:#ff2e4d;--t1d:#a8102a;
+  --t2:#f5b862;--t2d:#a8702a;
+  --team:var(--t1);--teamd:var(--t1d);
+  --right:#3ef07a;--wrong:#ff4060;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{
+  margin:0;color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -12%,#7b3cff 0%,transparent 70%),
+    radial-gradient(ellipse 50% 45% at 0% 105%,#ff2e7a66,transparent 70%),
+    radial-gradient(ellipse 50% 45% at 100% 105%,#ffb03a55,transparent 70%),
+    var(--bg);
+  background-attachment:fixed;
+}
+body.team2{--team:var(--t2);--teamd:var(--t2d)}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+
+/* stars */
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(2px 2px at 12% 18%,#fff9,transparent),radial-gradient(1.5px 1.5px at 30% 8%,#fff8,transparent),radial-gradient(2px 2px at 48% 26%,#fff6,transparent),radial-gradient(1.5px 1.5px at 66% 12%,#fff9,transparent),radial-gradient(2px 2px at 84% 22%,#fff7,transparent),radial-gradient(1.5px 1.5px at 92% 6%,#fff8,transparent),radial-gradient(1.5px 1.5px at 6% 40%,#fff6,transparent),radial-gradient(2px 2px at 76% 40%,#fff5,transparent)}
+.farm{position:fixed;left:0;right:0;bottom:0;width:100%;height:24vh;pointer-events:none;z-index:0}
+.blades{transform-origin:1070px 92px;animation:turn 9s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+
+.app{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;max-width:1240px;margin:0 auto;padding:16px}
+
+/* header */
+.top{text-align:center;padding:6px 0 14px}
+h1{margin:0;font:400 clamp(32px,5vw,52px)/1.05 'Lilita One',Poppins,sans-serif;letter-spacing:.5px;
+  color:#fff;text-shadow:0 3px 0 #ff2e7a,0 6px 0 #7b3cff,0 10px 18px #0008}
+.status{display:inline-block;margin-top:14px;padding:8px 18px;border-radius:999px;font-weight:600;
+  background:#ffffff1a;border:2px solid #ffffff33;box-shadow:0 6px 20px #0005}
+.status.on{background:var(--team);border-color:#fff8;color:#170c3d;box-shadow:0 5px 0 var(--teamd),0 0 30px color-mix(in srgb,var(--team) 60%,transparent)}
+
+/* board */
+.board{flex:1;display:grid;gap:18px;grid-template-columns:230px minmax(0,1fr) 230px;grid-template-areas:"t1 stage t2";align-items:start}
+.team{grid-area:t1;border-radius:24px;padding:16px 14px 18px;text-align:center;
+  background:linear-gradient(170deg,#ffffff1f,#ffffff08);border:2px solid #ffffff26;
+  box-shadow:0 20px 40px #0006,inset 0 1px 0 #fff3;transition:transform .4s,box-shadow .4s,border-color .4s;--c:var(--t1);--cd:var(--t1d)}
+.team.t2{grid-area:t2;--c:var(--t2);--cd:var(--t2d)}
+.team.active{transform:translateY(-6px) scale(1.03);border-color:var(--c);
+  box-shadow:0 26px 50px #0007,0 0 0 2px var(--c),0 0 40px color-mix(in srgb,var(--c) 55%,transparent)}
+.team h2{margin:0;font:400 28px/1 'Lilita One',sans-serif;color:var(--c);text-shadow:0 3px 0 #0006}
+.score{font:400 34px/1 'Lilita One',sans-serif;margin:2px 0 10px}
+
+/* 3D pie token */
+.pie-wrap{--s:150px;height:calc(var(--s) + 20px);display:grid;place-items:center;perspective:700px;position:relative}
+.pie-wrap::after{content:"";position:absolute;bottom:4px;width:calc(var(--s)*.95);height:26px;border-radius:50%;background:radial-gradient(#000a,transparent 70%)}
+.pie{width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;transform:rotateX(56deg);animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotateX(56deg) rotateZ(360deg)}}
+.pie i{position:absolute;inset:0;border-radius:50%;background:var(--cd);transform:translateZ(calc(var(--z)*-1px))}
+.pie i:last-of-type{box-shadow:0 0 0 2px #0004}
+.pie .top{position:absolute;inset:0;border-radius:50%;transform:translateZ(0);box-shadow:inset 0 0 0 5px var(--c),inset 0 -8px 16px #0005}
+.pie .top::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff55,transparent 45%)}
+.pie-wrap.pop .pie{animation:spin 16s linear infinite,hop .7s}
+@keyframes hop{40%{translate:0 -26px}}
+
+.wedges{list-style:none;margin:0;padding:0;display:grid;gap:6px;text-align:left}
+.wedges li{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;font-size:13px;font-weight:600;
+  border:2px dashed #ffffff2e;color:#ffffffa0;transition:all .4s}
+.wedges li b{width:12px;height:12px;border-radius:50%;flex:none;background:var(--w);opacity:.45}
+.wedges li.got{border:2px solid transparent;background:var(--w);color:#170c3d;box-shadow:0 4px 0 color-mix(in srgb,var(--w) 55%,#000),0 0 16px color-mix(in srgb,var(--w) 50%,transparent)}
+.wedges li.got b{background:#170c3d;opacity:1}
+
+/* stage */
+.stage{grid-area:stage;perspective:1300px;display:flex;justify-content:center;padding-top:4px}
+.card{width:min(600px,100%);background:#fff;color:var(--card-ink);border-radius:24px;overflow:hidden;
+  box-shadow:0 0 0 4px var(--cat,#fff),0 14px 0 -2px color-mix(in srgb,var(--cat,#bbb) 60%,#000),0 34px 60px #000a;transform-origin:50% 50%}
+.card.flip{animation:flipIn .65s cubic-bezier(.2,.85,.25,1)}
+@keyframes flipIn{from{transform:rotateY(-100deg) scale(.85);opacity:0}to{transform:none;opacity:1}}
+.band{background:var(--cat);padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  font:400 22px/1.1 'Lilita One',sans-serif;color:#170c3d;box-shadow:inset 0 -5px 0 #0002}
+.pips{display:flex;gap:6px}
+.pips span{width:16px;height:16px;border-radius:50%;border:3px solid #170c3d;background:transparent}
+.pips span.on{background:#170c3d}
+.body{padding:22px 24px 26px}
+.q{margin:0 0 20px;font-size:clamp(18px,2.2vw,22px);line-height:1.4;font-weight:800}
+.answers{display:grid;gap:14px}
+.ans{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:13px 16px;border:0;border-radius:16px;
+  background:#f3f0ff;color:var(--card-ink);font-weight:600;font-size:16px;
+  box-shadow:0 6px 0 #cfc7f2,0 10px 18px #1b114522;transition:transform .12s,box-shadow .12s,background .2s}
+.ans:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 9px 0 #cfc7f2,0 14px 22px #1b114533}
+.ans:active:not(:disabled){transform:translateY(5px);box-shadow:0 1px 0 #cfc7f2}
+.ans:disabled{cursor:not-allowed}
+.ans .k{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--cat);
+  font:400 19px 'Lilita One',sans-serif;color:#170c3d;box-shadow:0 3px 0 color-mix(in srgb,var(--cat) 55%,#000)}
+.ans.right{background:var(--right);color:#062b14;box-shadow:0 6px 0 #18a24c,0 0 34px #3ef07acc;animation:pop .5s}
+.ans.wrong{background:var(--wrong);color:#fff;box-shadow:0 6px 0 #a0142e;animation:shake .45s}
+.ans.right .k,.ans.wrong .k{background:#fff}
+.ans.dim{opacity:.45}
+@keyframes pop{40%{transform:scale(1.05) translateY(-4px)}}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+
+/* category tiles */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;perspective:900px}
+.tile{position:relative;border:0;border-radius:18px;padding:18px 14px;min-height:78px;background:var(--c);color:#170c3d;
+  font:400 20px/1.1 'Lilita One',sans-serif;text-align:center;
+  box-shadow:0 8px 0 color-mix(in srgb,var(--c) 55%,#000),0 16px 26px #0004,inset 0 2px 0 #fff8;
+  transition:transform .18s,box-shadow .18s;animation:rise .5s backwards}
+.tile:hover:not(:disabled){transform:translateY(-4px) rotateX(10deg);box-shadow:0 12px 0 color-mix(in srgb,var(--c) 55%,#000),0 22px 30px #0005,inset 0 2px 0 #fff8}
+.tile:active:not(:disabled){transform:translateY(6px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 55%,#000)}
+.tile:disabled{filter:grayscale(1);opacity:.4;cursor:not-allowed}
+.tile small{display:block;font:600 12px Poppins,sans-serif;margin-top:4px}
+.tile:last-child:nth-child(odd){grid-column:1/-1}
+@keyframes rise{from{opacity:0;transform:translateY(30px) rotateX(-40deg)}}
+
+/* start + win */
+.intro{text-align:center}
+.intro .pie-wrap{--s:190px;margin:0 auto 8px}
+.intro p{margin:0 0 20px;color:#3d3170}
+.big{border:0;border-radius:18px;padding:16px 34px;font:400 26px/1 'Lilita One',sans-serif;letter-spacing:.5px;
+  background:linear-gradient(#ff5470,#ff2e4d);color:#fff;text-shadow:0 2px 0 #0004;
+  box-shadow:0 8px 0 #a8102a,0 16px 30px #ff2e4d66;transition:transform .12s,box-shadow .12s}
+.big:hover{transform:translateY(-3px)}
+.big:active{transform:translateY(6px);box-shadow:0 2px 0 #a8102a}
+.win h2{margin:0 0 8px;font:400 clamp(40px,7vw,64px)/1 'Lilita One',sans-serif;color:var(--team);text-shadow:0 4px 0 var(--teamd),0 8px 20px #0003}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:#0b0522b3;backdrop-filter:blur(4px)}
+.modal[hidden]{display:none}
+.mbox{width:min(440px,100%);background:#fff;color:var(--card-ink);border-radius:24px;padding:26px 24px;text-align:center;
+  box-shadow:0 0 0 4px var(--mc),0 12px 0 color-mix(in srgb,var(--mc) 55%,#000),0 30px 60px #000a;animation:zoom .45s cubic-bezier(.2,1.4,.4,1)}
+.mbox h3{margin:0 0 6px;font:400 34px/1 'Lilita One',sans-serif;color:var(--mc);text-shadow:0 3px 0 color-mix(in srgb,var(--mc) 50%,#000)}
+.mbox p{margin:0 0 20px;font-weight:600}
+.mbox .big{font-size:22px;padding:14px 28px;background:var(--team);color:#170c3d;text-shadow:none;box-shadow:0 7px 0 var(--teamd)}
+@keyframes zoom{from{transform:scale(.6) rotateX(40deg);opacity:0}}
+
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+
+@media (max-width:900px){
+  .board{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"t1 t2" "stage stage"}
+  .pie-wrap{--s:96px}
+  .wedges{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  .wedges li{font-size:11px;padding:4px 6px}
+  .team.active{transform:translateY(-3px)}
+}
+@media (max-width:520px){.tiles{grid-template-columns:minmax(0,1fr)}.wedges{grid-template-columns:minmax(0,1fr)}.body{padding:18px 16px 22px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<svg class="farm" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path d="M0 170 Q300 140 600 165 T1200 160 V200 H0Z" fill="#0d0628"/>
+  <g fill="#0d0628">
+    <path d="M90 175 V110 L150 70 L210 110 V175Z"/><rect x="200" y="125" width="90" height="50"/><path d="M196 125 L245 100 L294 125Z"/>
+    <rect x="1062" y="92" width="16" height="85"/><path d="M1052 177 L1064 100 H1076 L1088 177Z"/>
+    <g class="blades"><rect x="1066" y="22" width="8" height="70"/><rect x="1066" y="92" width="8" height="70"/><rect x="1000" y="88" width="70" height="8"/><rect x="1070" y="88" width="70" height="8"/></g>
+  </g>
+  <path d="M120 175 V140 H180 V175" fill="#ffd36b22"/>
+</svg>
+
+<div class="app">
+  <header class="top">
+    <h1>Animal Farm Trivia Pursuit</h1>
+    <div id="game-status" class="status">Welcome! Team 1 will start.</div>
+  </header>
+
+  <main class="board">
+    <aside class="team t1" id="team1">
+      <h2>Team 1</h2>
+      <div class="pie-wrap" id="pw1"><div class="pie" id="pie1"></div></div>
+      <div class="score" id="t1-score">0/7</div>
+      <ul class="wedges" id="t1-pieces"></ul>
+    </aside>
+
+    <section class="stage">
+      <div id="center-stage" class="card flip" style="--cat:#fff">
+        <div class="body intro">
+          <div class="pie-wrap"><div class="pie" id="pie0"></div></div>
+          <p>Answer <b>2 plot questions</b> to earn a turn, then pick a category to win its wedge. First team to fill all <b>7 wedges</b> wins!</p>
+          <button id="start-btn" class="big">START GAME</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="team t2" id="team2">
+      <h2>Team 2</h2>
+      <div class="pie-wrap" id="pw2"><div class="pie" id="pie2"></div></div>
+      <div class="score" id="t2-score">0/7</div>
+      <ul class="wedges" id="t2-pieces"></ul>
+    </aside>
+  </main>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="mbox" id="mbox">
+    <h3 id="m-title"></h3>
+    <p id="m-msg"></p>
+    <button class="big" id="m-btn">Continue</button>
+  </div>
+</div>
+<canvas id="confetti"></canvas>
+
+<script>
+{
+// --- Question Database ---
+const DB = {
+  plot: [
+    { q: "Who originally owns Manor Farm before the rebellion?", options: ["Mr. Jones", "Old Major", "Mr. Pilkington", "Mr. Frederick"], a: "Mr. Jones" },
+    { q: "What is the name of the system of thought the pigs create from Old Major's teachings?", options: ["Animalism", "Communism", "Egalitarianism", "Beasts of England"], a: "Animalism" },
+    { q: "What is the new chant the sheep learn to replace 'Four legs good, two legs bad'?", options: ["Four legs good, two legs better!", "All animals are equal!", "Napoleon is always right!", "Two legs good, four legs bad!"], a: "Four legs good, two legs better!" },
+    { q: "What do the animals initially decide to do with the farmhouse immediately after the rebellion?", options: ["Preserve it as a museum", "Burn it to the ground", "Let the pigs live in it", "Use it to store food"], a: "Preserve it as a museum" },
+    { q: "What is the tragic ultimate fate of Boxer?", options: ["He is sold to the knacker (glue boiler)", "He retires to a pasture", "He dies peacefully in his sleep", "He runs away to another farm"], a: "He is sold to the knacker (glue boiler)" },
+    { q: "Who does Napoleon blame for the destruction of the windmill?", options: ["Snowball", "Mr. Jones", "The humans", "Boxer"], a: "Snowball" },
+    { q: "What excuse do the pigs use to justify taking all the milk and apples for themselves?", options: ["They need it for brain work to keep Jones away", "They gathered it themselves", "Old Major decreed it", "They are the largest animals"], a: "They need it for brain work to keep Jones away" },
+    { q: "Which animal is the skeptical cynic who believes nothing will really change?", options: ["Benjamin", "Clover", "Moses", "Muriel"], a: "Benjamin" },
+    { q: "What is the single, final commandment written on the barn at the end of the book?", options: ["All animals are equal, but some are more equal than others.", "Four legs good, two legs better.", "No animal shall sleep in a bed with sheets.", "Napoleon is always right."], a: "All animals are equal, but some are more equal than others." },
+    { q: "How does Napoleon gain absolute control during the debates over the windmill?", options: ["He uses his attack dogs to chase Snowball away", "He wins a democratic vote", "He poisons Snowball", "He negotiates a treaty with humans"], a: "He uses his attack dogs to chase Snowball away" },
+    { q: "What happens to the song 'Beasts of England'?", options: ["Napoleon abolishes it because the rebellion is 'over'", "It becomes the official anthem of England", "Only the pigs are allowed to sing it", "The humans learn to sing it"], a: "Napoleon abolishes it because the rebellion is 'over'" },
+    { q: "What does Boxer represent in the book?", options: ["The working class", "The uneducated", "Simple minded fools", "Physical strength"], a: "The working class" },
+    { q: "Why do the animals have difficulty discussing the coming rebellion at first?", options: ["Some animals remain loyal to Mr. Jones", "They don't speak the same language", "They are locked in their stalls", "They are afraid of the dogs"], a: "Some animals remain loyal to Mr. Jones" },
+    { q: "How does Mr. Frederick trick Napoleon?", options: ["He buys the farm", "He steals the beer", "He uses forged bank notes", "He uses Snowball to destroy the windmill"], a: "He uses forged bank notes" },
+    { q: "Why does Mollie leave Animal Farm?", options: ["She is scared of Napoleon", "She would rather work for humans", "She is kidnapped by Farmer Jones", "She moves to town to learn to read"], a: "She would rather work for humans" },
+    { q: "Why does Snowball want to build a windmill?", options: ["To create electricity and reduce the workload", "To hurt Farmer Jones", "To make beer", "To prove humans wrong"], a: "To create electricity and reduce the workload" },
+    { q: "What is the name of the first battle on the farm?", options: ["Battle of the Farm", "Battle of the Humans", "Battle of the Cowshed", "Battle of the Fittest"], a: "Battle of the Cowshed" },
+    { q: "What does Napoleon do to the hens who do not want to donate their eggs?", options: ["Starve them", "Eat them", "Mock them", "Drink their blood"], a: "Starve them" },
+    { q: "What is the result of Napoleon's rule?", options: ["The animals are free from Snowball's windmill", "The animals have hope again", "The animals begin to falsely confess", "The dogs grow weaker and are forgotten"], a: "The animals begin to falsely confess" },
+    { q: "How is the windmill destroyed by the humans?", options: ["They knock it over", "They blow it up", "They use a tractor to push it down", "The humans do not hurt the windmill"], a: "They blow it up" },
+    { q: "Why do the seven commandments change?", options: ["So the animals have more freedom", "Because the rules are not good and need to be updated", "So the pigs can get away with things", "So Farmer Jones can come back"], a: "So the pigs can get away with things" },
+    { q: "What is the name of the song Old Major teaches the animals?", options: ["Beasts of England", "All Animals are Equal", "Free Us All", "Onward Animals Onward"], a: "Beasts of England" },
+    { q: "What animals does Napoleon take and raise as his own?", options: ["The cows", "The rabbits", "The dogs", "The pigeons"], a: "The dogs" },
+    { q: "Why do the animals not like Farmer Jones?", options: ["He is a drunk who neglects the animals", "He is selfish and mean to his wife", "He works the animals until they die", "He shoots Boxer before he dies"], a: "He is a drunk who neglects the animals" },
+    { q: "What animals are trained to shout over the other animals when they disagree with the pigs?", options: ["The hens", "The sheep", "The goats", "The piglets"], a: "The sheep" },
+    { q: "What is the result of Napoleon's rule of Animal Farm?", options: ["The farm flourishes and so do the animals", "The farm decays and so do the animals", "The farm flourishes, but only the pigs & dogs do well", "The farm decays, but the pigs do well"], a: "The farm flourishes, but only the pigs & dogs do well" },
+    { q: "When the pigs first take over the farm, they agree to not ...?", options: ["drink alcohol", "sleep in beds", "wear clothes", "all options"], a: "all options" },
+    { q: "What do the animals think when they look at the pigs at the party at the end of the novel?", options: ["That the pigs have grown fat", "That the pigs look like humans", "That the pigs have hair", "That the pigs and dogs are best friends"], a: "That the pigs look like humans" },
+    { q: "What is the name of the battle when the humans come to the farm for the second time?", options: ["the Battle of the End", "The Battle of the Men", "The Battle of the Windmill", "The Beginning of the End"], a: "The Battle of the Windmill" },
+    { q: "Who is responsible for most of the labor on the windmill?", options: ["Napoleon", "The sheep", "Boxer", "The humans"], a: "Boxer" },
+    { q: "How are the pigs superior to the other animals?", options: ["They fit into the clothes", "They work with humans", "They walk on two legs", "They can read"], a: "They can read" },
+    { q: "Who is Benjamin extremely loyal to?", options: ["Mollie", "Clover", "Napoleon", "Boxer"], a: "Boxer" },
+    { q: "Which animal was spoiled by Farmer Jones?", options: ["Mollie", "Clover", "Old Major", "Boxer"], a: "Mollie" },
+    { q: "Why do the animals listen to Old Major?", options: ["They respect Old Major", "They are upset at Farmer Jones", "They believe Old Major can save them", "They hate humans"], a: "They respect Old Major" },
+    { q: "What is the name of the farm at the end of the book?", options: ["Animal Farm", "Manor Farm", "Animal Manor", "Napoleon's Farm"], a: "Manor Farm" },
+    { q: "What is the primary way the pigs initially change the seven commandments?", options: ["By adding words to the end of the original phrases", "By painting over them completely", "By claiming they never existed", "By writing them in a different language"], a: "By adding words to the end of the original phrases" },
+    { q: "According to Benjamin, what are the three unchangeable laws of life?", options: ["Hunger, hardship, and disappointment", "Work, sleep, and obedience", "Equality, freedom, and justice", "Power, corruption, and greed"], a: "Hunger, hardship, and disappointment" },
+    { q: "What reason is given for why only the young pigs are being educated?", options: ["To establish them as the superior ruling class", "Because other animals are too old to learn", "To help them build the windmill faster", "Because the other animals refused to learn"], a: "To establish them as the superior ruling class" }
+  ],
+  characterization: [
+    { q: "What character is portrayed as a more idealistic, yet perhaps naive, leader than Napoleon?", options: ["Boxer", "Farmer Jones", "Clover", "Snowball"], a: "Snowball" },
+    { q: "Which character is crucial to Napoleon because they use language and propaganda to twist the truth?", options: ["Mollie", "Squealer", "Snowball", "Moses"], a: "Squealer" },
+    { q: "What characteristic of Boxer contributes most to his own exploitation?", options: ["His intelligence", "His blind loyalty", "His forgiveness", "His patience"], a: "His blind loyalty" },
+    { q: "What motivates Old Major to share his dream and create a new ideology?", options: ["To expose the animals' misery and pass on his wisdom", "To fight for freedom", "To overthrow Farmer Jones", "To create a new world where humans work the farm"], a: "To expose the animals' misery and pass on his wisdom" },
+    { q: "Moses the raven, who speaks of Sugarcandy Mountain, represents what institution?", options: ["The Church / Religion", "The education system", "Foreign diplomats", "The secret police"], a: "The Church / Religion" },
+    { q: "Which character represents the segment of society that prefers comfort over freedom?", options: ["Clover", "Napoleon", "Mrs. Jones", "Mollie"], a: "Mollie" },
+    { q: "Which characters prove that leaders in power are often selfish?", options: ["The horses", "The cat", "The pigs", "The hens"], a: "The pigs" }
+  ],
+  literary_devices: [
+    { q: "Animal Farm is a story where characters and events represent broader historical and political figures. What is this literary device?", options: ["Allegory", "Metaphor", "Simile", "Personification"], a: "Allegory" },
+    { q: "Snowball being constantly blamed for every problem on the farm is an example of what archetype?", options: ["The Scapegoat", "The Hero", "The Mentor", "The Trickster"], a: "The Scapegoat" },
+    { q: "Old Major's dream at the beginning of the novel serves as what literary device to hint at future events?", options: ["Foreshadowing", "Flashback", "Irony", "Hyperbole"], a: "Foreshadowing" },
+    { q: "The pigs gradually sleeping in beds, drinking alcohol, and walking on two legs represents what literary theme?", options: ["Corruption of Power", "The Triumph of the Underdog", "The Importance of Education", "Man vs. Nature"], a: "Corruption of Power" },
+    { q: "The use of talking animals to represent humans is an example of what literary device?", options: ["Simile", "Personification", "Imagery", "Story"], a: "Personification" },
+    { q: "When the audience knows the pigs are altering the commandments, but the other animals do not, it is an example of what?", options: ["Dramatic Irony", "Verbal Irony", "Situational Irony", "Sarcasm"], a: "Dramatic Irony" }
+  ],
+  inferences: [
+    { q: "When the pigs secretly change a commandment to 'No animal shall drink alcohol TO EXCESS', what can be inferred?", options: ["The pigs are bending the rules to suit their own corrupt desires", "The animals voted to allow alcohol", "Humans forced them to drink", "The pigs need alcohol for medicinal purposes"], a: "The pigs are bending the rules to suit their own corrupt desires" },
+    { q: "What can be inferred about the general animal population when they cannot read the commandments themselves?", options: ["Their lack of education makes them easy to manipulate", "They are too busy working to care", "They trust the pigs implicitly without question", "They have poor eyesight"], a: "Their lack of education makes them easy to manipulate" },
+    { q: "When Napoleon abolishes the singing of 'Beasts of England', what is his true hidden motive?", options: ["He wants to prevent any future rebellions against his own rule", "He thinks the song is musically poorly written", "He wants to create a new song honoring Jones", "He hates the animals' singing voices"], a: "He wants to prevent any future rebellions against his own rule" },
+    { q: "Why do the pigs constantly encourage the animals to fear Mr. Jones's return?", options: ["To keep the animals obedient to the pigs through fear", "Because Mr. Jones attacks the farm every day", "To encourage the animals to build weapons", "Because the pigs miss Mr. Jones"], a: "To keep the animals obedient to the pigs through fear" },
+    { q: "At the end of the novel, the pigs and humans look identical. What does this imply?", options: ["The pigs have become the exact tyrants they originally overthrew", "Pigs and humans are biologically related", "The animals have successfully taught humans to be good", "The pigs are wearing human masks"], a: "The pigs have become the exact tyrants they originally overthrew" },
+    { q: "Why do the pigs likely discourage the other animals from learning to read well?", options: ["Knowledge is power, and keeping them ignorant prevents rebellion", "There are not enough books on the farm", "They want the animals to focus only on physical labor", "Pigs are naturally better teachers"], a: "Knowledge is power, and keeping them ignorant prevents rebellion" }
+  ],
+  reading_comprehension: [
+    { q: "What specific reason does Squealer give for why the pigs must sleep in beds?", options: ["They need proper rest to manage the farm and keep Jones away", "Pigs have delicate backs that need soft mattresses", "The beds were given to them as a gift by humans", "Old Major's dream told them to sleep in beds"], a: "They need proper rest to manage the farm and keep Jones away" },
+    { q: "How is the President of the new Republic of Animal Farm elected?", options: ["Napoleon is the only candidate and is elected unanimously", "A fair vote is held between Napoleon and Snowball", "The humans choose the president", "Boxer is elected but gives the title to Napoleon"], a: "Napoleon is the only candidate and is elected unanimously" },
+    { q: "Why do the pigs insist that Boxer was taken to a hospital rather than the knacker?", options: ["To maintain the animals' trust and prevent a panic or uprising", "Because the knacker's van was actually a disguised ambulance", "To cover up the fact that humans stole Boxer", "Because Squealer actually believed it was a hospital"], a: "To maintain the animals' trust and prevent a panic or uprising" },
+    { q: "What happens to the windmill the FIRST time it is destroyed?", options: ["It is blown over by a severe storm, though Napoleon blames Snowball", "Mr. Frederick blows it up with explosives", "Boxer accidentally knocks it down", "Mr. Jones attacks and burns it"], a: "It is blown over by a severe storm, though Napoleon blames Snowball" },
+    { q: "What is Boxer's primary motto throughout the majority of the novel?", options: ["'I will work harder.'", "'Napoleon is always right.'", "'Four legs good, two legs bad.'", "'Death to humanity.'"], a: "'I will work harder.'" },
+    { q: "What do the pigs purchase with the money they received from selling Boxer?", options: ["A case of whiskey", "More materials for the windmill", "Books to educate the young pigs", "Guns to defend the farm"], a: "A case of whiskey" }
+  ],
+  rhetoric: [
+    { q: "When Old Major says, 'I have had a long life... and understand the nature of life on this earth,' which appeal is he heavily relying on?", options: ["Ethos", "Pathos", "Logos", "Bandwagon"], a: "Ethos" },
+    { q: "Saying, 'If you don’t support Napoleon, Jones will come back and you will starve!' primarily uses which rhetorical appeal?", options: ["Pathos", "Logos", "Ethos", "Glittering Generalities"], a: "Pathos" },
+    { q: "Using statistics about increased crop yields to prove the farm is succeeding is an example of which rhetorical appeal?", options: ["Logos", "Pathos", "Ethos", "Testimonial"], a: "Logos" },
+    { q: "What is the primary purpose of a 'rhetorical analysis'?", options: ["To examine how a speaker or author persuades their audience", "To summarize the plot of a text", "To find the grammatical errors in a speech", "To create a political cartoon"], a: "To examine how a speaker or author persuades their audience" },
+    { q: "When Squealer argues that 'science has proven' pigs need milk and apples to survive, he is attempting to manipulate which appeal?", options: ["Logos", "Pathos", "Ethos", "Transfer"], a: "Logos" },
+    { q: "A speaker who emphasizes their shared values and background with the audience to gain trust is building their:", options: ["Ethos", "Logos", "Pathos", "Satire"], a: "Ethos" }
+  ],
+  political_cartoons: [
+    { q: "A political cartoon draws a politician with massive, exaggerated ears to mock them. What is this technique called?", options: ["Caricature", "Juxtaposition", "Understatement", "Bandwagon"], a: "Caricature" },
+    { q: "What is the primary purpose of most political cartoons in newspapers?", options: ["To convey an opinion on current events or politics", "To entertain children with funny drawings", "To summarize a long news article", "To teach rhetorical analysis"], a: "To convey an opinion on current events or politics" },
+    { q: "When a cartoon places a wealthy CEO sitting directly next to a starving worker to highlight inequality, what technique is heavily used?", options: ["Juxtaposition", "Parody", "Hyperbole", "Pun"], a: "Juxtaposition" },
+    { q: "What is usually required from readers for them to understand a political cartoon?", options: ["Basic background knowledge of current social/political issues", "A degree in political science", "The ability to draw cartoons themselves", "Knowledge of historical fiction"], a: "Basic background knowledge of current social/political issues" },
+    { q: "A political cartoon that uses harsh, angry humor to attack government corruption is best described as an example of what?", options: ["Juvenalian satire", "Horatian satire", "Plain folks appeal", "Glittering generalities"], a: "Juvenalian satire" },
+    { q: "Visual rhetoric in a political cartoon often relies on recognizable objects standing in for larger ideas. This is called:", options: ["Symbolism", "Understatement", "Name Calling", "Card Stacking"], a: "Symbolism" }
+  ],
+  vocabulary: [
+    { q: "Which term describes a gentle, smiling humor that aims to correct human folly through sympathetic laughter?", options: ["Horatian satire", "Juvenalian satire", "Parody", "Sarcasm"], a: "Horatian satire" },
+    { q: "Saying 'It's just a flesh wound' when a character's arm is completely cut off is an example of what satirical element?", options: ["Understatement", "Hyperbole", "Juxtaposition", "Wit"], a: "Understatement" },
+    { q: "An advertisement showing everyone in town buying a product to make you feel left out uses which propaganda technique?", options: ["Bandwagon", "Testimonial", "Plain Folks", "Transfer"], a: "Bandwagon" },
+    { q: "Using positive, emotional words like 'freedom' and 'patriotism' to sell a product without providing facts is called:", options: ["Glittering Generalities", "Name Calling", "Card Stacking", "Logos"], a: "Glittering Generalities" },
+    { q: "An ad showing a famous athlete claiming a specific brand of shoes makes them jump higher relies on which advertising appeal?", options: ["Testimonial", "Bandwagon", "Name Calling", "Plain Folks"], a: "Testimonial" },
+    { q: "A humorous, exaggerated imitation of a serious piece of literature or art is known as what?", options: ["Parody", "Pun", "Caricature", "Rhetoric"], a: "Parody" },
+    { q: "Only presenting the positive features of a product while completely hiding the negative ones is known as:", options: ["Card Stacking", "Transfer", "Glittering Generalities", "Understatement"], a: "Card Stacking" },
+    { q: "Using a visual symbol of authority (like an American Flag or a Doctor's coat) to make a product look more respectable is called:", options: ["Transfer", "Name Calling", "Wit", "Bandwagon"], a: "Transfer" }
+  ]
+};
+
+const CATS = [
+  ["characterization", "Characterization", "#ff4fa3"],
+  ["literary_devices", "Literary Devices", "#ff8a1f"],
+  ["inferences", "Inferences", "#ffe03a"],
+  ["reading_comprehension", "Reading Comprehension", "#3ef07a"],
+  ["rhetoric", "Rhetoric", "#27d3ff"],
+  ["political_cartoons", "Political Cartoons", "#6f7bff"],
+  ["vocabulary", "Vocabulary", "#c35cff"]
+];
+const NAME = Object.fromEntries(CATS.map(c => [c[0], c[1]]));
+const COLOR = Object.fromEntries(CATS.map(c => [c[0], c[2]]));
+const TEAM_COLOR = { 1: "#ff2e4d", 2: "#f5b862" };
+
+// --- Game State ---
+let db, currentTeam = 1, t1Pieces = [], t2Pieces = [], plotQuestionsCorrect = 0, selectedCategory = null;
+
+const $ = id => document.getElementById(id);
+const stage = $("center-stage"), statusEl = $("game-status");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// --- 3D pie tokens ---
+function buildPie(el) {
+  let rim = "";
+  for (let i = 1; i <= 12; i++) rim += `<i style="--z:${i * 1.6}"></i>`;
+  el.innerHTML = rim + `<div class="top"></div>`;
+}
+function paintPie(el, pieces, all) {
+  const step = 360 / 7, gap = 2.2;
+  const segs = CATS.map(([k, , c], i) => {
+    const col = all || pieces.includes(k) ? c : "#3a2d6e";
+    const a = i * step, b = a + step - gap;
+    return `${col} ${a}deg ${b}deg, transparent ${b}deg ${a + step}deg`;
+  }).join(",");
+  el.querySelector(".top").style.background =
+    `radial-gradient(circle, #fff 0 12%, var(--c) 12.5% 16%, transparent 16.5%), conic-gradient(${segs})`;
+}
+["pie0", "pie1", "pie2"].forEach(id => buildPie($(id)));
+$("pie0").style.setProperty("--c", "#fff");
+$("pie0").style.setProperty("--cd", "#7b3cff");
+paintPie($("pie0"), [], true);
+
+function updateScoreboards() {
+  [[1, t1Pieces], [2, t2Pieces]].forEach(([n, pieces]) => {
+    $(`t${n}-score`).textContent = `${pieces.length}/7`;
+    $(`t${n}-pieces`).innerHTML = CATS.map(([k, name, c]) =>
+      `<li class="${pieces.includes(k) ? "got" : ""}" style="--w:${c}"><b></b>${name}</li>`).join("");
+    paintPie($(`pie${n}`), pieces);
+  });
+}
+
+function setTeamLook() {
+  document.body.classList.toggle("team2", currentTeam === 2);
+  $("team1").classList.toggle("active", currentTeam === 1);
+  $("team2").classList.toggle("active", currentTeam === 2);
+}
+function updateHeaderMessage(msg) {
+  statusEl.textContent = msg;
+  statusEl.className = "status on";
+}
+
+function showCard(html, color) {
+  stage.style.setProperty("--cat", color);
+  stage.innerHTML = html;
+  stage.classList.remove("flip");
+  void stage.offsetWidth;
+  stage.classList.add("flip");
+}
+
+// --- Modal (replaces pop-up alerts) ---
+function showModal(title, msg, color, then) {
+  $("mbox").style.setProperty("--mc", color);
+  $("m-title").textContent = title;
+  $("m-msg").textContent = msg;
+  $("modal").hidden = false;
+  $("m-btn").focus();
+  $("m-btn").onclick = () => { $("modal").hidden = true; then(); };
+}
+
+// --- Flow Controllers ---
+function startGame() {
+  db = JSON.parse(JSON.stringify(DB));
+  currentTeam = 1; t1Pieces = []; t2Pieces = []; plotQuestionsCorrect = 0;
+  updateScoreboards();
+  startPlotPhase();
+}
+
+function switchTeam() {
+  currentTeam = currentTeam === 1 ? 2 : 1;
+  plotQuestionsCorrect = 0;
+  selectedCategory = null;
+  startPlotPhase();
+}
+
+function startPlotPhase() {
+  setTeamLook();
+  updateHeaderMessage(`Team ${currentTeam}'s Turn! Answer ${2 - plotQuestionsCorrect} Plot Question(s) to earn a trivia attempt.`);
+  if (db.plot.length === 0) {
+    db.plot.push({ q: "Free Pass! (Out of plot questions). Click correct to continue.", options: ["Correct", "Wrong", "Wrong ", "Wrong  "], a: "Correct" });
+  }
+  const q = db.plot.splice(Math.floor(Math.random() * db.plot.length), 1)[0];
+  const pips = `<span class="pips">${[0, 1].map(i => `<span class="${i < plotQuestionsCorrect ? "on" : ""}"></span>`).join("")}</span>`;
+  renderQuestion(q, `Plot Question ${plotQuestionsCorrect + 1} of 2`, TEAM_COLOR[currentTeam], handlePlotAnswer, pips);
+}
+
+function startCategorySelect() {
+  updateHeaderMessage(`Team ${currentTeam} passed the plot test! Select a Trivia Category to win a piece.`);
+  const pieces = currentTeam === 1 ? t1Pieces : t2Pieces;
+  const tiles = CATS.map(([k, name, c], i) => {
+    const has = pieces.includes(k), empty = db[k].length === 0;
+    const extra = has ? "<small>Earned ✓</small>" : empty ? "<small>Empty</small>" : "";
+    return `<button class="tile" style="--c:${c};animation-delay:${i * 60}ms" data-k="${k}" ${has || empty ? "disabled" : ""}>${name}${extra}</button>`;
+  }).join("");
+  showCard(`<div class="band"><span>Pick a Category</span><span>Team ${currentTeam}</span></div>
+    <div class="body"><div class="tiles">${tiles}</div></div>`, TEAM_COLOR[currentTeam]);
+  stage.querySelectorAll(".tile").forEach(b => b.onclick = () => selectCategory(b.dataset.k));
+}
+
+function selectCategory(k) {
+  selectedCategory = k;
+  updateHeaderMessage(`Team ${currentTeam} is playing for: ${NAME[k]}`);
+  const q = db[k].splice(Math.floor(Math.random() * db[k].length), 1)[0];
+  renderQuestion(q, NAME[k], COLOR[k], handleCategoryAnswer, "");
+}
+
+function triggerWin() {
+  updateHeaderMessage("GAME OVER!");
+  showCard(`<div class="body intro win">
+      <div class="pie-wrap"><div class="pie" id="pieW"></div></div>
+      <h2>TEAM ${currentTeam} WINS!</h2>
+      <p>They have collected all 7 trivia pieces!</p>
+      <button class="big" id="again">PLAY AGAIN</button></div>`, TEAM_COLOR[currentTeam]);
+  const p = $("pieW");
+  buildPie(p);
+  p.style.setProperty("--c", TEAM_COLOR[currentTeam]);
+  p.style.setProperty("--cd", currentTeam === 1 ? "#a8102a" : "#a8702a");
+  paintPie(p, [], true);
+  confetti(400);
+  $("again").onclick = startGame;
+}
+
+// --- Answer Handlers ---
+function handlePlotAnswer(isCorrect, btn, btns, correctIdx) {
+  if (isCorrect) {
+    btn.classList.add("right");
+    plotQuestionsCorrect++;
+    setTimeout(() => plotQuestionsCorrect >= 2 ? startCategorySelect() : startPlotPhase(), 2000);
+  } else {
+    btn.classList.add("wrong");
+    btns[correctIdx]?.classList.add("right");
+    const other = currentTeam === 1 ? 2 : 1;
+    setTimeout(() => showModal("Incorrect!", `The turn passes to Team ${other}. They have a chance to steal the plot phase.`, "#ff4060", switchTeam), 2500);
+  }
+}
+
+function handleCategoryAnswer(isCorrect, btn, btns, correctIdx) {
+  if (isCorrect) {
+    btn.classList.add("right");
+    (currentTeam === 1 ? t1Pieces : t2Pieces).push(selectedCategory);
+    updateScoreboards();
+    const pw = $(`pw${currentTeam}`);
+    pw.classList.remove("pop"); void pw.offsetWidth; pw.classList.add("pop");
+    confetti(160, COLOR[selectedCategory]);
+    setTimeout(() => {
+      const pieces = currentTeam === 1 ? t1Pieces : t2Pieces;
+      if (pieces.length >= 7) triggerWin();
+      else showModal("Correct!", `Team ${currentTeam} earned the ${NAME[selectedCategory]} piece. Turn ends.`, COLOR[selectedCategory], switchTeam);
+    }, 2500);
+  } else {
+    btn.classList.add("wrong");
+    btns[correctIdx]?.classList.add("right");
+    const other = currentTeam === 1 ? 2 : 1;
+    setTimeout(() => showModal("Incorrect!", `Team ${currentTeam} does not earn the piece. Turn passes to Team ${other}.`, "#ff4060", switchTeam), 2500);
+  }
+}
+
+// --- Question card ---
+function renderQuestion(qObj, subtitle, color, onAnswer, extra) {
+  const opts = qObj.options.map(o => ({ text: o, isCorrect: o === qObj.a }));
+  shuffleArray(opts);
+  showCard(`<div class="band"><span>${esc(subtitle)}</span>${extra}</div>
+    <div class="body"><p class="q">${esc(qObj.q)}</p>
+    <div class="answers">${opts.map((o, i) =>
+      `<button class="ans" data-i="${i}"><span class="k">${"ABCD"[i] || i + 1}</span><span>${esc(o.text)}</span></button>`).join("")}</div></div>`, color);
+  const btns = [...stage.querySelectorAll(".ans")];
+  const correctIdx = opts.findIndex(o => o.isCorrect);
+  btns.forEach((b, i) => b.onclick = () => {
+    btns.forEach(x => { x.disabled = true; if (x !== b && i !== -1) x.classList.add("dim"); });
+    btns[correctIdx]?.classList.remove("dim");
+    onAnswer(opts[i].isCorrect, b, btns, correctIdx);
+  });
+}
+
+function shuffleArray(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+}
+
+// --- Confetti ---
+const cv = $("confetti"), cx = cv.getContext("2d");
+let parts = [], raf = 0;
+function confetti(n, main) {
+  if (reduced) return;
+  cv.width = innerWidth; cv.height = innerHeight;
+  const cols = main ? [main, main, "#fff", TEAM_COLOR[currentTeam]] : CATS.map(c => c[2]);
+  for (let i = 0; i < n; i++) parts.push({
+    x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight * .45,
+    vx: (Math.random() - .5) * 16, vy: -Math.random() * 16 - 6,
+    r: Math.random() * 6 + 4, rot: Math.random() * 6, vr: (Math.random() - .5) * .4,
+    c: cols[i % cols.length], life: 0
+  });
+  if (!raf) raf = requestAnimationFrame(tick);
+}
+function tick() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  parts = parts.filter(p => p.y < cv.height + 30 && p.life < 240);
+  for (const p of parts) {
+    p.vy += .45; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life++;
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot);
+    cx.fillStyle = p.c; cx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2 + Math.abs(Math.sin(p.rot)) * p.r / 2);
+    cx.restore();
+  }
+  raf = parts.length ? requestAnimationFrame(tick) : 0;
+  if (!raf) cx.clearRect(0, 0, cv.width, cv.height);
+}
+
+$("start-btn").onclick = startGame;
+updateScoreboards();
+}
+</script>
+</body>
+</html>
