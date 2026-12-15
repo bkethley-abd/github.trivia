@@ -267,7 +267,7 @@ const DB = {
     { q: "Old Major's dream at the beginning of the novel serves as what literary device to hint at future events?", options: ["Foreshadowing", "Flashback", "Irony", "Hyperbole"], a: "Foreshadowing" },
     { q: "The pigs gradually sleeping in beds, drinking alcohol, and walking on two legs represents what literary theme?", options: ["Corruption of Power", "The Triumph of the Underdog", "The Importance of Education", "Man vs. Nature"], a: "Corruption of Power" },
     { q: "The use of talking animals to represent humans is an example of what literary device?", options: ["Simile", "Personification", "Imagery", "Story"], a: "Personification" },
-    { q: "When the audience knows the pigs are altering the commandments, but the other animals do not, it is an example of what?", options: ["Dramatic Irony", "Verbal Irony", "Situational Irony", "Sarcasm"], a: "Dramatic Irony" }
+    { q: "When the audience knows the pigs are altering the commandments, but the other animals do not, it is an example of what?", options: ["Irony", "Simile", "Hyperbole", "Alliteration"], a: "Irony" }
   ],
   inferences: [
     { q: "When the pigs secretly change a commandment to 'No animal shall drink alcohol TO EXCESS', what can be inferred?", options: ["The pigs are bending the rules to suit their own corrupt desires", "The animals voted to allow alcohol", "Humans forced them to drink", "The pigs need alcohol for medicinal purposes"], a: "The pigs are bending the rules to suit their own corrupt desires" },
@@ -312,6 +312,107 @@ const DB = {
     { q: "Using a visual symbol of authority (like an American Flag or a Doctor's coat) to make a product look more respectable is called:", options: ["Transfer", "Name Calling", "Wit", "Bandwagon"], a: "Transfer" }
   ]
 };
+
+// --- New questions added December 2026 ---
+const ADDED = {
+  plot: [
+    { q: "According to Old Major, what is the main cause of the animals' misery?", options: ["Humans take what the animals produce", "The farm is too small for all animals", "The winters are too long and harsh", "The animals fight among themselves"], a: "Humans take what the animals produce" },
+    { q: "What do the animals rename Manor Farm right after the rebellion?", options: ["Animal Farm", "Freedom Farm", "Major's Farm", "Beast Farm"], a: "Animal Farm" },
+    { q: "What happens to the five buckets of milk after the first milking?", options: ["They mysteriously disappear", "They are shared equally", "They are given to the hens", "They are spilled in the yard"], a: "They mysteriously disappear" },
+    { q: "Who plans and leads the animals' defense at the Battle of the Cowshed?", options: ["Snowball", "Napoleon", "Boxer", "Squealer"], a: "Snowball" },
+    { q: "What honor do Snowball and Boxer receive after the Battle of the Cowshed?", options: ["Animal Hero, First Class", "Order of the Golden Hoof", "Defender of the Farm", "Hero of the Revolution"], a: "Animal Hero, First Class" },
+    { q: "What happens at the animals' Sunday Meetings early in the novel?", options: ["They plan the week's work and vote", "They sing and dance until nightfall", "They elect a new leader each week", "They trade their food with humans"], a: "They plan the week's work and vote" },
+    { q: "How do the hens protest Napoleon's order to sell their eggs?", options: ["They lay eggs from the rafters to smash them", "They refuse to leave the henhouse at all", "They peck Squealer until he runs away", "They hide their eggs deep in the hayloft"], a: "They lay eggs from the rafters to smash them" },
+    { q: "What happens to the animals who confess to helping Snowball?", options: ["They are killed by Napoleon's dogs", "They are sent away to Foxwood", "They are forgiven and set free", "They lose their food for a week"], a: "They are killed by Napoleon's dogs" },
+    { q: "After Snowball is gone, what does Squealer claim about the windmill?", options: ["It was Napoleon's idea all along", "Mr. Jones designed it years ago", "Old Major drew it before he died", "Boxer suggested it to the pigs"], a: "It was Napoleon's idea all along" },
+    { q: "Whom does Napoleon hire to handle trade with the outside world?", options: ["Mr. Whymper", "Mr. Pilkington", "Mr. Frederick", "Mr. Jones"], a: "Mr. Whymper" },
+    { q: "How does Boxer react when he thinks he has killed the stable boy?", options: ["He is sorry he may have killed him", "He celebrates with the other animals", "He drags the boy into the farmhouse", "He blames Snowball for the injury"], a: "He is sorry he may have killed him" },
+    { q: "Where do the pigeons later see Mollie?", options: ["Pulling a cart for a man near a pub", "Working on Mr. Pilkington's farm", "Living with Mr. Jones in town", "Hiding in the woods with Snowball"], a: "Pulling a cart for a man near a pub" },
+    { q: "What do the animals do with Old Major's skull after the rebellion?", options: ["Display it near the flagstaff", "Bury it beneath the windmill", "Throw it into the farm pond", "Hang it inside the farmhouse"], a: "Display it near the flagstaff" },
+    { q: "At what age were horses supposed to retire with a pension?", options: ["12", "9", "15", "20"], a: "12" },
+    { q: "How does Squealer later rewrite Snowball's role in the Battle of the Cowshed?", options: ["He says Snowball was in league with Jones", "He says Snowball was never at the battle", "He says Snowball saved Napoleon's life", "He says Snowball was badly wounded"], a: "He says Snowball was in league with Jones" },
+    { q: "Which of these was one of the original Seven Commandments?", options: ["No animal shall kill any other animal", "No animal shall leave the farm alone", "No animal shall eat after sunset", "No animal shall speak to a human"], a: "No animal shall kill any other animal" },
+    { q: "What does Napoleon sell to Mr. Frederick?", options: ["A pile of timber", "Bags of wheat", "A herd of cows", "The windmill plans"], a: "A pile of timber" },
+    { q: "What is Squealer doing when he falls from a ladder at night?", options: ["Repainting the Seven Commandments", "Fixing a leak in the barn's roof", "Hanging the flag on the barn wall", "Spying on the animals in the barn"], a: "Repainting the Seven Commandments" },
+    { q: "How does Boxer become too sick to work?", options: ["He collapses while hauling stone", "He is hurt in a fight with dogs", "He is kicked by Mr. Frederick", "He trips over the fallen windmill"], a: "He collapses while hauling stone" },
+    { q: "Who writes the song that replaces 'Beasts of England'?", options: ["Minimus", "Squealer", "Napoleon", "Muriel"], a: "Minimus" },
+    { q: "How do the animals learn where Boxer is really being taken?", options: ["Benjamin reads the side of the van", "Squealer admits it in a speech", "Clover overhears the pigs talking", "Boxer kicks his way out of the van"], a: "Benjamin reads the side of the van" },
+    { q: "What does Napoleon carry when he first walks on two legs?", options: ["A whip", "A gun", "A book", "A lantern"], a: "A whip" },
+    { q: "What starts the argument between Napoleon and Mr. Pilkington at the end?", options: ["Both play the same card at once", "Pilkington insults the farm's pigs", "Napoleon refuses to pay a debt", "Pilkington tries to buy the farm"], a: "Both play the same card at once" },
+    { q: "What change does Napoleon make to the farm's flag at the end?", options: ["He removes the hoof and horn", "He adds a picture of a pig", "He changes the color to red", "He burns it and flies none"], a: "He removes the hoof and horn" },
+    { q: "How does Napoleon fool Mr. Whymper about the food shortage?", options: ["He fills the food bins with sand", "He hides the hungry animals away", "He borrows grain from Pilkington", "He has Squealer lie to Whymper"], a: "He fills the food bins with sand" },
+    { q: "When Napoleon is sick after drinking whisky, what does he order?", options: ["Drinking alcohol is punished by death", "The pigs must give up their beds", "Squealer will lead in his place", "The animals get extra food rations"], a: "Drinking alcohol is punished by death" },
+    { q: "After the executions, what words were added to the commandment about killing?", options: ["\"without cause\"", "\"to excess\"", "\"with sheets\"", "\"in anger\""], a: "\"without cause\"" }
+  ],
+  characterization: [
+    { q: "The narrator says Squealer \"could turn black into white.\" What does this reveal about him?", options: ["He is a skilled and slippery persuader", "He is a loyal and honest friend", "He is a brave and fierce fighter", "He is a lazy and careless worker"], a: "He is a skilled and slippery persuader" },
+    { q: "Which pair of traits best describes Clover?", options: ["Motherly and protective", "Proud and vain", "Cunning and cruel", "Lazy and greedy"], a: "Motherly and protective" },
+    { q: "Napoleon is \"not much of a talker\" but known for \"getting his own way.\" What does this suggest?", options: ["He gains power quietly, not by debate", "He is shy and avoids leading others", "He is the farm's most honest leader", "He cares most about the other animals"], a: "He gains power quietly, not by debate" },
+    { q: "What does Boxer's reaction to the stable boy reveal about him?", options: ["He is gentle despite his great strength", "He is violent and enjoys the fighting", "He is jealous of Snowball's medal", "He is afraid of humans and runs away"], a: "He is gentle despite his great strength" },
+    { q: "How are Mr. Pilkington and Mr. Frederick characterized?", options: ["Rivals who distrust each other", "Brothers who share one farm", "Friends who help the animals", "Workers hired by Mr. Jones"], a: "Rivals who distrust each other" },
+    { q: "How are the sheep characterized throughout the novel?", options: ["Thoughtless followers repeating slogans", "Clever critics of the pigs' decisions", "Brave fighters who defend the farm", "Hard workers who lead the harvest"], a: "Thoughtless followers repeating slogans" },
+    { q: "After the executions, Clover looks over the farm with tears in her eyes. What does her reaction add to the theme?", options: ["It shows the rebellion's dream was betrayed", "It shows the animals love Napoleon deeply", "It shows the windmill is finally complete", "It shows Clover is ready to leave the farm"], a: "It shows the rebellion's dream was betrayed" }
+  ],
+  literary_devices: [
+    { q: "\"All animals are equal, but some animals are more equal than others\" is an example of what device?", options: ["Paradox", "Simile", "Alliteration", "Onomatopoeia"], a: "Paradox" },
+    { q: "Naming the ruling pig \"Napoleon\" after the French emperor is an example of what device?", options: ["Allusion", "Oxymoron", "Euphemism", "Hyperbole"], a: "Allusion" },
+    { q: "Squealer calls a cut in food rations a \"readjustment,\" never a \"reduction.\" What device is this?", options: ["Euphemism", "Hyperbole", "Personification", "Alliteration"], a: "Euphemism" },
+    { q: "What does the windmill come to symbolize?", options: ["The pigs' empty promises of progress", "The animals' love for their farm", "The power of nature over humans", "Mr. Jones's plan to return"], a: "The pigs' empty promises of progress" },
+    { q: "What do the constantly changing commandments on the barn wall symbolize?", options: ["How those in power rewrite the truth", "How the animals grow more educated", "How farm life changes with seasons", "How Old Major's dream comes true"], a: "How those in power rewrite the truth" },
+    { q: "\"Four legs good, two legs bad\" is easy to chant because its two halves match in form. What is this device?", options: ["Parallelism", "Onomatopoeia", "Oxymoron", "Flashback"], a: "Parallelism" }
+  ],
+  inferences: [
+    { q: "Napoleon takes the newborn puppies and keeps them hidden in a loft. What can be inferred?", options: ["He is quietly building a private army", "He wants the puppies to learn to read", "He is protecting them from the cold", "He plans to sell them to Pilkington"], a: "He is quietly building a private army" },
+    { q: "The pigs say leadership is a burden, yet they keep taking more privileges. What can be inferred?", options: ["They enjoy power more than they admit", "They truly wish to give up leadership", "They are sharing equally with others", "They are following Old Major's plan"], a: "They enjoy power more than they admit" },
+    { q: "Squealer often arrives to explain decisions with three snarling dogs beside him. What can be inferred?", options: ["His arguments are backed by threats", "He is afraid of the other animals", "The dogs enjoy hearing him speak", "The dogs are learning to give speeches"], a: "His arguments are backed by threats" },
+    { q: "The animals can't remember whether a resolution was passed, so they accept Squealer's word. What can be inferred?", options: ["Their weak memory lets pigs rewrite history", "They trust Squealer because he is honest", "They have written records of every vote", "They do not care what the rules say"], a: "Their weak memory lets pigs rewrite history" },
+    { q: "Napoleon rarely appears in public and is preceded by a crowing cockerel. What can be inferred?", options: ["He wants to seem powerful and distant", "He is too ill to leave the farmhouse", "He is shy and dislikes being noticed", "He wants to be close to the animals"], a: "He wants to seem powerful and distant" },
+    { q: "On the hillside, Clover feels something is wrong but cannot put it into words. What can be inferred?", options: ["She senses betrayal but can't name it", "She is simply tired from the day's work", "She is happy with the way things are", "She wants Napoleon to punish others"], a: "She senses betrayal but can't name it" },
+    { q: "Pilkington tells the pigs, \"You have your lower animals... we have our lower classes.\" What can be inferred?", options: ["The pigs and humans now share interests", "Pilkington wants to free his own workers", "The humans fear the pigs' great power", "Pilkington plans to give up his farm"], a: "The pigs and humans now share interests" },
+    { q: "The pigs begin wearing Mr. Jones's old clothes. What can be inferred?", options: ["They now see themselves as the new masters", "They are cold during the long winter", "They want to honor Mr. Jones's memory", "They plan to sell the clothes in town"], a: "They now see themselves as the new masters" },
+    { q: "Squealer reports that food production is up 200 to 500 percent, yet the animals are always hungry. What can be inferred?", options: ["The figures are false or misleading", "The animals are eating far too much", "The harvest was given to the hens", "The pigs are eating less than before"], a: "The figures are false or misleading" }
+  ],
+  reading_comprehension: [
+    { q: "Which animal can read as well as any pig but chooses not to?", options: ["Benjamin", "Boxer", "Clover", "Mollie"], a: "Benjamin" },
+    { q: "How far does Boxer get in learning the alphabet?", options: ["He only learns A, B, C, D", "He reads all the commandments", "He learns to spell his name", "He learns the whole alphabet"], a: "He only learns A, B, C, D" },
+    { q: "According to Squealer, what were among Boxer's last words?", options: ["\"Long live Comrade Napoleon!\"", "\"Beware of the pigs' lies!\"", "\"Bury me beside Old Major!\"", "\"Save the windmill, comrades!\""], a: "\"Long live Comrade Napoleon!\"" },
+    { q: "What do the animals throw onto the fire after the rebellion?", options: ["Whips, harnesses, and nose rings", "Hay, grain, and old farm tools", "Chairs, beds, and blankets", "Books, papers, and letters"], a: "Whips, harnesses, and nose rings" },
+    { q: "What do the animals do with the hams hanging in the farmhouse kitchen?", options: ["Take them out for burial", "Feed them to the dogs", "Sell them to Pilkington", "Hang them from the flagpole"], a: "Take them out for burial" },
+    { q: "What \"evidence\" does Napoleon find that Snowball destroyed the windmill?", options: ["Pig footprints leading to a hedge", "A note signed with Snowball's name", "Tufts of Snowball's hair on stones", "A sheep who saw Snowball at night"], a: "Pig footprints leading to a hedge" },
+    { q: "Which of these is one of the titles the pigs give Napoleon?", options: ["Terror of Mankind", "King of Manor Farm", "Friend of Mr. Jones", "Lord of the Windmill"], a: "Terror of Mankind" },
+    { q: "What word does Squealer repeat to explain why Napoleon now supports the windmill?", options: ["Tactics", "Loyalty", "Progress", "Freedom"], a: "Tactics" }
+  ],
+  rhetoric: [
+    { q: "Old Major asks, \"Is it not crystal clear, then, comrades, that all the evils of this life of ours spring from the tyranny of human beings?\" What device is this?", options: ["Rhetorical question", "Extended metaphor", "Understatement", "Flashback"], a: "Rhetorical question" },
+    { q: "Old Major describes animals being \"slaughtered with hideous cruelty.\" Which appeal does this vivid image mainly use?", options: ["Pathos", "Logos", "Ethos", "Kairos"], a: "Pathos" },
+    { q: "Why are Squealer's lists of figures weak evidence?", options: ["The animals have no way to check them", "The numbers are too small to matter", "They come from Old Major's speech", "They were written down by humans"], a: "The animals have no way to check them" },
+    { q: "What effect does calling every animal \"Comrade\" have on the audience?", options: ["It builds a sense of shared unity", "It creates a feeling of fear", "It adds a tone of light humor", "It offers logical proof of a claim"], a: "It builds a sense of shared unity" },
+    { q: "The sheep bleat \"Four legs good, two legs bad\" whenever a debate begins. What is the rhetorical effect?", options: ["It drowns out opposing arguments", "It adds facts to support the pigs", "It helps the animals vote fairly", "It gives every animal a voice"], a: "It drowns out opposing arguments" },
+    { q: "Which word best describes the tone of Squealer's speech about Boxer's death?", options: ["Falsely mournful", "Openly joyful", "Calmly scientific", "Bitterly angry"], a: "Falsely mournful" },
+    { q: "Old Major gives his speech knowing he will die soon. How does this strengthen his message?", options: ["His final words carry special weight", "It shows he wants to be the leader", "It proves his facts are all correct", "It makes the speech short and funny"], a: "His final words carry special weight" },
+    { q: "Why is the slogan \"Napoleon is always right\" persuasive to the animals?", options: ["Repetition makes it feel true", "It is backed by careful data", "It invites the animals to debate", "It praises the animals' own work"], a: "Repetition makes it feel true" }
+  ],
+  political_cartoons: [
+    { q: "A cartoon shows a \"Clean Air Award\" hanging on a factory that pours out black smoke. Which technique is used?", options: ["Irony", "Analogy", "Caricature", "Labeling"], a: "Irony" },
+    { q: "What is the best first step for finding a cartoonist's point of view?", options: ["Ask who or what is being criticized", "Count the people in the drawing", "Look up the artist's home town", "Decide which colors were used most"], a: "Ask who or what is being criticized" },
+    { q: "A cartoon shows a tax form as tall as a skyscraper. Which technique is used?", options: ["Exaggeration", "Labeling", "Analogy", "Understatement"], a: "Exaggeration" },
+    { q: "In American political cartoons, what do the donkey and the elephant usually stand for?", options: ["The two major political parties", "The House and the Senate", "Two rival news networks", "The President and Vice President"], a: "The two major political parties" },
+    { q: "Why might a cartoon from 1945 be hard for students today to understand?", options: ["It depends on events readers knew then", "It was drawn without any color at all", "It uses too many animals as symbols", "It was printed in a foreign language"], a: "It depends on events readers knew then" },
+    { q: "A cartoon shows a pig in Farmer Jones's clothes standing beside the barn's commandments. What message does it most likely send?", options: ["The new leaders became the old oppressors", "The pigs are good at caring for the farm", "Farmer Jones has returned to take over", "The animals finally learned how to read"], a: "The new leaders became the old oppressors" },
+    { q: "Like a political cartoon, Animal Farm uses simple animal figures mainly to do what?", options: ["Criticize real political events", "Teach readers about farming", "Entertain very young children", "Record the history of England"], a: "Criticize real political events" }
+  ],
+  vocabulary: [
+    { q: "What is propaganda?", options: ["Information spread to promote a cause", "A speech given only at a funeral", "A law passed by a group of voters", "A story told to young children"], a: "Information spread to promote a cause" },
+    { q: "What is a totalitarian government?", options: ["One that controls nearly all of life", "One that is run by elected voters", "One that has no leader at all", "One that shares power with others"], a: "One that controls nearly all of life" },
+    { q: "Old Major speaks of the \"tyranny\" of humans. What does tyranny mean?", options: ["Cruel and unfair use of power", "Careful and fair use of laws", "Kind and generous leadership", "Weak and confused leadership"], a: "Cruel and unfair use of power" },
+    { q: "What does \"spontaneous\" mean in Napoleon's \"Spontaneous Demonstrations\"?", options: ["Unplanned and natural", "Planned and forced", "Loud and violent", "Slow and boring"], a: "Unplanned and natural" },
+    { q: "Squealer says \"readjustment\" instead of \"reduction.\" How do these words differ?", options: ["Readjustment has a softer connotation", "Readjustment has a harsher connotation", "The words have opposite denotations", "The words have no meaning in common"], a: "Readjustment has a softer connotation" },
+    { q: "Napoleon is elected President \"unanimously.\" What does unanimously mean?", options: ["With everyone in agreement", "With most voters in agreement", "With no votes cast at all", "With half the votes for him"], a: "With everyone in agreement" },
+    { q: "What is satire?", options: ["Humor that criticizes society's flaws", "A sad poem about a lost love", "A true story of a person's life", "A speech that praises a hero"], a: "Humor that criticizes society's flaws" },
+    { q: "Old Major dreams of a perfect society without humans. What is a perfect society called?", options: ["Utopia", "Dystopia", "Monarchy", "Anarchy"], a: "Utopia" }
+  ]
+};
+for (const k in ADDED) DB[k].push(...ADDED[k]);
 
 const CATS = [
   ["characterization", "Characterization", "#ff4fa3"],
